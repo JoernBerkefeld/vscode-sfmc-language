@@ -2,6 +2,32 @@
 
 All notable changes to the SFMC Language Service extension will be documented in this file.
 
+## [3.10.0] — 2026-11-19
+
+### Added
+
+- 22 Handlebars helpers of Marketing Cloud Next API 68 get completions, hover documentation and signature help in `.hbs` files and, with `sfmcLanguageServer.targetPlatform` set to `"next"`, in SFMC HTML:
+  - Encryption (new category): `encode`, `md5`, `sha1`, `sha256`, `sha512`
+  - HTTP (new category): `encodeURI`, `encodeURIComponent`
+  - Data (new category, now also holding `hash`, `query` and `queryFirst`): `assignCoupon`, `claimRow`
+  - Utility: `base64Decode`, `base64Encode`, `domain`, `guid`, `isEmailAddress`, `isNullDefault`
+  - String: `regExMatch`, `stringToHex`
+  - Date & Time: `datePart`
+  - Content: `buildRowSetFromString`, `buildRowSetFromXml`, `buildUrl`, `impressionRegion`
+- The built-in formatter corrects the casing of these 22 helper names, as it already did for the other helpers (`{{MD5 contact.email}}` becomes `{{md5 contact.email}}`).
+
+### Changed
+
+- With `sfmcLanguageServer.targetPlatform` set to `"next"`, AMPscript completions list only the functions Marketing Cloud Next supports (64 of 155). Before, all functions were offered and the unsupported ones were reported as errors after insertion. Keywords, variables and personalization strings are offered as before; Engagement mode is unchanged.
+
+### Fixed
+
+- The README stated that 41 AMPscript functions are supported in Marketing Cloud Next; the bundled catalog has 64.
+
+### Dependencies
+
+- Upgrade the bundled `sfmc-language-lsp` from 4.5.1 to 4.6.0 at both extension and server dependency sites, and the bundled `prettier-plugin-sfmc` from 2.2.1 to 2.3.0. Both bring `handlebars-data` 0.5.0 (was 0.4.0). The `ampscript-data` 4.2.0 and `ssjs-data` 2.1.2 catalogs are unchanged.
+
 ## [3.9.0] - 2026-11-16
 
 ### Dependencies

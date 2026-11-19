@@ -119,5 +119,39 @@
         <!-- set / hash produce values consumed by later expressions -->
         {{set "greeting" (concat "Hi " contact.firstName)}}
         <p>{{greeting}}</p>
+
+        <!-- New in handlebars-data 0.5.0 (Marketing Cloud Next API 68) -->
+
+        <!-- Encryption: one-way digests as hex -->
+        <p>{{md5 contact.email}}</p>
+        <p>{{sha1 contact.email}}</p>
+        <p>{{sha256 contact.email charset="UTF-8"}}</p>
+        <p>{{sha512 contact.email}}</p>
+
+        <!-- Utility: Base64, email checks, null default, GUID -->
+        <p>{{base64Encode contact.id}}</p>
+        <p>{{base64Decode contact.token characterEncoding="UTF-8"}}</p>
+        <p>{{domain contact.email}}</p>
+        <p>{{isNullDefault contact.nickname "friend"}}</p>
+        <p>{{guid}}</p>
+        {{#if (isEmailAddress contact.email)}}
+            <p>Address looks valid.</p>
+        {{/if}}
+
+        <!-- String + date: regular expressions, hex, date components -->
+        <p>{{regExMatch order.reference "([A-Z]+)-([0-9]+)" "2" ignoreCase=true}}</p>
+        <p>{{stringToHex contact.firstName}}</p>
+        <p>Year: {{datePart subscription.startDate "Y"}}</p>
+
+        <!-- HTTP + Content: URL encoding, tracked links, rowsets, impression regions -->
+        <a href="https://example.com/search?q={{encodeURIComponent contact.city}}">Search</a>
+        <a href="{{encodeURI contact.profileUrl}}">Profile</a>
+        <a href="{{buildUrl "https://example.com/offers" utm_source="newsletter" utm_medium="email"}}">Offers</a>
+        {{#each (buildRowSetFromString "red,green,blue" ",") as |row|}}
+            <li>{{row}}</li>
+        {{/each}}
+        {{#impressionRegion "hero"}}
+            <p>Hero content</p>
+        {{/impressionRegion}}
     </body>
 </html>

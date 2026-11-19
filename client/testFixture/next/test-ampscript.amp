@@ -12,7 +12,7 @@ SET @name = UpperCase("hello world")
 VAR @val
 SET @val = Lookup("MyDE", "Field", "Email", "test@example.com")
 
-/* ❌ LookupRows is NOT supported in MCN → [amp-no-unknown-function] error */
+/* ✅ LookupRows is supported in MCN since API 68 → no MCN error */
 VAR @results
 SET @results = LookupRows("MyDE", "Email", "test@example.com")
 

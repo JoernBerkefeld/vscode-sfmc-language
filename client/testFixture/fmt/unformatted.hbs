@@ -1,0 +1,4 @@
+<p>{{MD5 contact.email}}</p>
+<p>{{SHA256 contact.email}} {{Base64Encode contact.id}}</p>
+<a href="https://example.com/?q={{EncodeUriComponent contact.city}}">Search</a>
+{{#if (IsEmailAddress contact.email)}}ok{{/if}}

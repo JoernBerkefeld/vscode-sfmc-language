@@ -127,6 +127,21 @@ suite('Formatter — formatting behaviour', () => {
         assert.ok(formatted.includes('var a = 1;'), 'expected SSJS body formatted');
     });
 
+    test('recases the Marketing Cloud Next API 68 Handlebars helpers', async () => {
+        const document = await openAs('fmt/unformatted.hbs', 'handlebars');
+        const formatted = await formatSfmcDocument(document);
+        assert.ok(formatted);
+        for (const helper of [
+            'md5',
+            'sha256',
+            'base64Encode',
+            'encodeURIComponent',
+            'isEmailAddress',
+        ]) {
+            assert.ok(formatted.includes(`${helper} contact.`), `expected ${helper} recased`);
+        }
+    });
+
     test('is idempotent (formatting formatted output is a no-op)', async () => {
         const document = await openAs('fmt/unformatted.ssjs', 'ssjs');
         const once = await formatSfmcDocument(document);

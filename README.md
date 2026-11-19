@@ -44,13 +44,13 @@ The built-in formatter supports MCFS documents with the `ampscript`, `sfmc`, and
 
 Click a diagnostic code in the Problems panel to open its rule documentation for the version that produced it:
 
-- Shared AMPscript, SSJS, GTL, and Handlebars diagnostics use canonical `sfmc/...` codes. Browse the [shared rule index](https://github.com/JoernBerkefeld/sfmc-language-lsp/blob/v4.4.0/docs/rules/README.md) for triggers, fixes, variants, and suppression options. These links belong to the bundled **LSP version**, not the extension version.
+- Shared AMPscript, SSJS, GTL, and Handlebars diagnostics use canonical `sfmc/...` codes. Browse the [shared rule index](https://github.com/JoernBerkefeld/sfmc-language-lsp/blob/v4.6.0/docs/rules/README.md) for triggers, fixes, variants, and suppression options. These links belong to the bundled **LSP version**, not the extension version.
 - TypeScript-backed SSJS diagnostics keep their numeric codes and `sfmc-ts` source. Their links belong to the **extension version**; see the [TypeScript diagnostic guide](docs/diagnostics/typescript.md) for documented codes and the fallback explanation for other compiler messages.
 - Quick fixes preserve the original diagnostic variant and payload, including embedded code. When ESLint-overlap suppression is enabled, the AttributeValue recommendation is now suppressed with its corresponding ESLint rule. ESLint parser failures and third-party rules are not relabeled as SFMC rules.
 
-For adapter integrations, see the [LSP diagnostic-contract migration notes](https://github.com/JoernBerkefeld/sfmc-language-lsp/blob/v4.4.0/README.md#diagnostic-identities-and-documentation). Development builds use prospective version links, which may not resolve until a **new tag contains both implementation and documentation**; there is no fallback to a moving branch or an older release.
+For adapter integrations, see the [LSP diagnostic-contract migration notes](https://github.com/JoernBerkefeld/sfmc-language-lsp/blob/v4.6.0/README.md#diagnostic-identities-and-documentation). Development builds use prospective version links, which may not resolve until a **new tag contains both implementation and documentation**; there is no fallback to a moving branch or an older release.
 
-Extension **3.9.0** adopts the published LSP `^4.5.1` at both dependency sites and bundles `ampscript-data` 4.2.0 and `ssjs-data` 2.1.2. Release verification uses clean registry installs and `npm run verify:lsp-release --no-workspaces` to check the actual bundled LSP against its immutable tagged documentation; local tarball acceptance alone is not release evidence.
+Extension **3.10.0** adopts the published LSP `^4.6.0` at both dependency sites and bundles `ampscript-data` 4.2.0, `ssjs-data` 2.1.2 and `handlebars-data` 0.5.0. Release verification uses clean registry installs and `npm run verify:lsp-release --no-workspaces` to check the actual bundled LSP against its immutable tagged documentation; local tarball acceptance alone is not release evidence.
 
 ## AMPscript
 
@@ -99,7 +99,8 @@ Set **`sfmcLanguageServer.targetPlatform`** to `"next"` (default: `"engagement"`
 
 **In `"next"` mode:**
 
-- **Error** for any AMPscript function not available in Marketing Cloud Next (41 of 155 functions are supported). Example: `InsertDE`, `AttachFile`, `ContentArea` → `"InsertDE is not supported in Marketing Cloud Next."`
+- **Error** for any AMPscript function not available in Marketing Cloud Next (64 of 155 functions are supported). Example: `InsertDE`, `AttachFile`, `ContentArea` → `"InsertDE is not supported in Marketing Cloud Next."`
+- **Completions** offer only the AMPscript functions Marketing Cloud Next supports, matching the error above. Keywords, variables and personalization strings are offered as before
 - **Information** for supported functions with behavioral differences (`FormatDate`, `Lookup`, `StringToDate`) — the note is shown in the Problems panel at the call site so you can act on it before deploying
 - **Error** on any `<script runat="server">` block — SSJS is not supported in Marketing Cloud Next
 - **MCN Handlebars** support activates: validation, completions, hover, signature help, and code actions for `{{...}}` mustaches and `{!$...}` built-in bindings. Binding hovers link to the Salesforce Developers documentation.
@@ -287,7 +288,7 @@ Because Handlebars is a Marketing Cloud Next-only feature, `.hbs` files are **al
 
 **What you get in `.hbs` files:**
 
-- **Completions** for MCN Handlebars helpers inside `{{ ... }}` mustaches and for built-in `{!$...}` data bindings
+- **Completions** for the **73 MCN Handlebars helpers** inside `{{ ... }}` mustaches, across 11 categories (Math, Comparison, String, Date & Time, Objects, Utility, Content, Data, Personalization, Encryption, HTTP), and for built-in `{!$...}` data bindings. This includes the 22 helpers added with Marketing Cloud Next API 68, such as `md5`, `sha256`, `base64Encode`, `regExMatch`, `datePart`, `buildUrl`, `encodeURIComponent` and `isEmailAddress`
 - **Hover** documentation for helpers and bindings, with links to the Salesforce Developers documentation
 - **Signature help** for helper arguments — MCN helper arguments are whitespace-separated (e.g. `{{substring value 0 3}}`), so hints appear as you type spaces
 - **Diagnostics** for unsupported Handlebars constructs (partials, decorators, and built-in helpers absent from MCN's locked-down engine)

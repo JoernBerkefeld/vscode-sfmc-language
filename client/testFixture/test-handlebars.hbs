@@ -1,3 +1,12 @@
 <p>{{uppercase contact.firstName}}</p>
 <p>{{  }}</p>
 <p>Sent by {!$organization.Address}</p>
+{{! New in handlebars-data 0.5.0 (Marketing Cloud Next API 68): hashing, encoding, text and date helpers }}
+<p>{{md5 contact.email}}</p>
+<p>{{sha256 contact.email charset="UTF-8"}}</p>
+<p>{{base64Encode contact.id}}</p>
+<p>{{regExMatch order.reference "([A-Z]+)-([0-9]+)" "2" ignoreCase=true}}</p>
+<p>{{datePart subscription.startDate "Y"}}</p>
+<p>{{#if (isEmailAddress contact.email)}}valid{{else}}invalid{{/if}}</p>
+<a href="{{buildUrl "https://example.com/offers" utm_source="newsletter" utm_medium="email"}}">Offers</a>
+<a href="https://example.com/search?q={{encodeURIComponent contact.city}}">Search</a>
